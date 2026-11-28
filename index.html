@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Last Era · Spell Workbench</title><style>
+:root{color-scheme:dark;--ink:#e8ece6;--dim:#b0bdb5;--line:#35453d;--mint:#b8efd1;--gold:#ebc785}*{box-sizing:border-box}body{margin:0;background:#101714;color:var(--ink);font:16px/1.48 "DM Sans",system-ui,sans-serif}main,header{max-width:1450px;margin:auto;padding:0 clamp(18px,4vw,62px)}header{padding-top:30px;padding-bottom:22px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:center}.sigil{height:42px;width:42px;border:1px solid var(--gold);display:grid;place-items:center;transform:rotate(45deg);margin:8px}.sigil:after{content:'✧';font-size:38px;color:var(--gold)}small,.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}h1,h2,h3{font-family:"Spectral",Georgia,serif;font-weight:normal;margin:0}h1{font-size:clamp(30px,4vw,52px);line-height:1.15}h2{font-size:30px}h3{font-size:22px}main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px;padding-top:28px;padding-bottom:50px}section{min-width:0}.panel{background:#18231e;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,32px)}.bar,.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted,p{color:var(--dim)}.tools,.fields{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:14px 0}.tag{border:1px solid #42594c;background:#1f2e26;color:var(--ink);padding:6px 11px;border-radius:18px;font:inherit;font-size:14px;text-align:left}.tag:before{content:'+';margin-right:7px;color:var(--mint)}.tag[aria-pressed=true]{background:var(--mint);color:#10291d;border-color:var(--mint)}.tag[aria-pressed=true]:before{content:'✓';color:#10291d}button,summary{cursor:pointer}button:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}fieldset{border:0;margin:20px 0 0;padding:0}legend{font:21px Georgia,serif;color:var(--gold);margin-bottom:10px}.chips{display:flex;gap:7px;flex-wrap:wrap}input,textarea,select{width:100%;background:#101a15;color:var(--ink);border:1px solid #46594e;border-radius:6px;padding:9px;font:inherit}label{display:block;color:#d4ded6;font-size:14px}label input,label textarea,label select{margin-top:4px}textarea{resize:vertical;min-height:68px}.stack{display:grid;gap:8px;margin:12px 0 18px}.card{border-left:3px solid var(--gold);background:#253128;padding:10px 13px;border-radius:4px;animation:appear .18s ease-out}.card strong{color:var(--gold)}.card p{margin:3px 0}.remove{float:right;border:0;background:transparent;color:var(--dim);font-size:20px}.btn{padding:9px 14px;background:var(--mint);border:none;border-radius:6px;font:inherit;font-weight:600;color:#163423}.empty{padding:15px;border:1px dashed #506456;border-radius:6px}.details{margin:16px 0}summary{color:var(--mint)}.feedback{min-height:20px;font-size:13px;color:var(--mint);margin-top:7px}.row{margin:10px 0}.mode{font-size:13px;margin:10px 0;color:var(--dim)}.mode input{width:auto}#draft{align-self:start}#draft h3{margin-top:18px}.definition{font-size:14px;margin:6px 0 12px;color:var(--dim)}@keyframes appear{from{opacity:.3;transform:translateY(3px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:780px){main{grid-template-columns:1fr}.panel{padding:18px}#catalog{max-height:65vh;overflow:auto}.tools{grid-template-columns:1fr}}@media(max-width:420px){.fields{grid-template-columns:1fr}}
+#stats fieldset{margin:0;border:1px solid var(--line);padding:10px;border-radius:8px;grid-column:1/-1}#stats legend{font:inherit;color:var(--gold);margin:0;padding:0 4px}.choices,.saverow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}.choices label{display:flex;align-items:center;gap:4px}.choices input{width:auto;margin:0}.saverow select{width:auto;flex:1}.minor{background:#25392e;color:var(--mint);border:1px solid #516759;padding:6px 10px;border-radius:6px}.minor[aria-pressed=true]{background:var(--mint);color:#10291d}#oldNotes{white-space:pre-wrap}
+main{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}#draft{grid-column:1;grid-row:1}#catalog{grid-column:2;grid-row:1;position:sticky;top:10px;max-height:calc(100vh - 28px);overflow:auto}.craft,.guide{margin:18px 0}.guide,.effect{border:1px solid var(--line);padding:14px;border-radius:8px}.effect{margin:10px 0}.effectfields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:9px}#progression{overflow:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px;text-align:left;border-bottom:1px solid var(--line)}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font:14px/1.5 system-ui}button:disabled{opacity:.5}.guide summary{font-weight:600}@media(max-width:780px){main{display:flex;flex-direction:column}#catalog,#draft{width:100%;position:static}#catalog{max-height:45vh}#draft{order:1}.effectfields{grid-template-columns:1fr 1fr}.effectfields label:first-child{grid-column:1/-1}}[hidden]{display:none!important}.effect{background:linear-gradient(135deg,#27352a,#17231e);border-color:#576447}.sliderBand{margin:14px 0 0}.sliderBand>label{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:15px;color:var(--ink)}.sliderBand output{color:var(--gold);font:600 18px Georgia,serif}.sliderBand input[type=range]{grid-column:1/-1;width:100%;accent-color:#dfbd77;padding:0;margin:7px 0;height:24px}.sliderTools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.sliderTools select,.sliderTools input{width:7em;padding:4px 7px}.sliderTools label input{margin-left:5px}.sliderTools summary{font-size:13px}.effect .heading input{font-weight:bold;color:var(--mint)}#palette{margin:12px 0}.tableScroll{overflow-x:auto}.currentLevel{background:#304638;color:var(--mint)}.tipWrap{position:relative}.rollTip{position:absolute;z-index:3;bottom:100%;left:0;width:min(220px,75vw);padding:8px 11px;background:#101714;border:1px solid var(--gold);color:var(--ink);border-radius:6px;font-size:13px;display:none}.tipWrap:hover .rollTip,.tipWrap:focus-within .rollTip{display:block}.rollTip{width:min(380px,calc(100vw - 80px));padding:10px;box-sizing:border-box;background:#142019;box-shadow:0 5px 22px #0008;max-height:52vh;overflow:auto}.rollTip caption{text-align:left;color:var(--gold);font-weight:600;padding-bottom:5px}.rollTip :is(td,th){font-size:12px;padding:3px 5px}.rollTip p{font-size:12px;margin:7px 0 0}.tipWrap.dismissed .rollTip{display:none}.scaleSwitch{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--mint)}.scaleSwitch input{width:auto;margin:0}.picker{margin:12px 0}.picker .choices{gap:8px}.picker .tipWrap{display:inline-flex;gap:2px}.tipWrap.pinned .rollTip{display:block}.helpBtn{border-radius:100%;align-self:center;width:26px;height:26px;padding:0}.effect .heading select{width:auto;max-width:36%}#rangeHeader{margin-bottom:12px}.durationControls{display:flex;gap:8px;flex-wrap:wrap}.durationControls label{flex:1 1 78px}.durationControls input,.durationControls select{width:100%}</style></head><body><header><div class="sigil" aria-hidden="true"></div><div><small>Last Era</small><h1>Spell Workbench</h1></div></header><main>
+<section class="panel" id="catalog"><div class="heading"><h2>Tag grimoire</h2><span id="count" class="eyebrow"></span></div><p>Choose a tag to add its definition to your spell. Choose it again to remove it.</p><div class="tools"><label>Find a tag<input id="query" type="search" placeholder="Search names or meanings"></label><label>Field<select id="group"><option value="">All fields</option></select></label></div><label class="mode"><input id="gloss" type="checkbox"> Show all visible definitions</label><div id="tags"></div></section>
+<section class="panel" id="draft"><div class="heading"><h2>Spell draft</h2><button class="btn" id="export">Export .md</button></div><div class="feedback" id="status" role="status"></div><label>Spell name<input id="title" placeholder="Name your spell"></label><div class="fields"><label>Mage spell level<select id="level"><option value="">Choose level</option></select></label><label>Sphere<input id="sphere" readonly placeholder="From spell level"></label><label>Aithein Solus school<input id="academy" placeholder="School name"></label><label>Magic Syndicate school<input id="syndicate" placeholder="School name"></label></div><div id="rangeHeader"></div><h3>Tag stack</h3><div id="stack" class="stack"></div><div id="soulSpiritHint"></div><section class="craft"><h3>Cast and held</h3><textarea id="held" aria-label="Cast and held" placeholder="Who is affected, and when does the effect trigger?"></textarea><div id="heldPicker"></div><div id="heldRows"></div></section>
+<section class="craft"><h3>Release</h3><textarea id="release" aria-label="Release" placeholder="Describe the release and when it ends."></textarea><div id="releasePicker"></div><div id="releaseRows"></div></section>
+<section id="oldSection" hidden><h3>Earlier draft values</h3><p>Choose a phase for each value from your earlier draft.</p><div id="oldRows"></div></section>
+<div id="progression" aria-live="polite"></div><label class="row">Potential<textarea id="potential" placeholder="Describe any additional changes per point. Leave blank for a fixed spell."></textarea></label><label class="row">Special (optional)<textarea id="special" placeholder="Exceptions, immunities, or interactions"></textarea></label><details open class="details"><summary>Spell statistics</summary><div class="fields" id="stats"></div></details><details class="guide" id="reviewBox"><summary>Preview exported spell</summary><pre id="preview"></pre></details></section></main><script>
+const groups=[{"name": "Elements & phenomena", "tags": [["Fire", "Kindles, sustains, directs, or extinguishes flame. A mage can draw flame off a burning cloak while the cloth remains hot."], ["Heat", "Adds, removes, or redirects heat. A brewer can chill a cask or warm its contents with the same discipline."], ["Ice", "Forms or manipulates solid ice, frost, or hail. A bridge made from existing ice can be shaped without lowering its temperature."], ["Electricity", "Produces or manipulates electrical charge, current, or discharge. A charge stored in a copper rod qualifies even when its discharge is entirely magical."], ["Acid", "Produces or manipulates acid, or expressly deals acid damage. Describe what the acid touches and whether it remains after the spell ends."], ["Light", "Creates or alters illumination, color, or the path of light. A heatless reading flame belongs here because it illuminates the page."], ["Darkness", "Creates, deepens, or manipulates magical darkness. Darkening a room changes what everyone inside can see."], ["Sound", "Produces, carries, redirects, or suppresses actual sound. A whisper carried down a corridor can be interrupted by silence along its route."], ["Wind", "Produces or controls moving air. A gust that scatters ordinary fog still works through moving air."], ["Water", "Produces or manipulates liquid water. Parting a stream and lifting water from a well both act on liquid water."], ["Fog", "Creates or controls a cloud of obscuring mist or vapor. Specify where visibility ends and whether a wind can disperse the cloud."], ["Force", "Produces magical force that strikes or forms a tangible surface. A floating barrier qualifies even when it causes no damage."], ["Gravity", "Changes weight, gravitational pull, or the direction of falling. Name the direction of the pull and what happens when a falling subject meets a surface."], ["Telekinesis", "Moves or handles an existing subject at a distance through direct magical control. A Mage could pluck a falling vial out of the air before it strikes the floor."]]}, {"name": "Matter, life & death", "tags": [["Earth", "Loose ground, soil, or sand responds to the spell. A Mage can raise a bank of sand around a campsite before the tide comes in."], ["Stone", "Works on solid rock. A spell can split a fallen boulder along its natural seam to clear a mountain trail."], ["Metal", "Works on metal itself, including forged objects. A smith might draw a dent out of a bronze breastplate while its wearer watches."], ["Wood", "Works on wood, including worked timber. Straightening the warped shaft of an old oar still works long after the tree was felled."], ["Plant", "Works through the growth or functions of a living plant. Coaxing a vine to flower in winter gives bees a new source of nectar."], ["Flesh", "Works directly on living tissue. Growing a transparent inner eyelid lets a diver open their eyes beneath the waves."], ["Blood", "Works directly on blood. A routine casting component alone is insufficient. A spell that follows a trail by recognizing spilled blood operates on blood itself."], ["Bone", "Works directly on bone, within a body or apart from it. A diviner could fit the scattered bones of a stag back into their original places by sensing how each one joins its neighbors."], ["Vitality", "Lends, consumes, stores, or replenishes the strength that sustains life. If a rite lends life to someone, identify who supplies it and when it returns."], ["Healing", "Repairs injury, restores health, or regrows lost anatomy. Describe what the subject recovers and whether the spell can restore missing anatomy."], ["Disease", "Creates, detects, alters, or cures a disease. Specify which interaction the spell grants. Identifying a sickness and curing it are separate outcomes to write into the effect."], ["Poison", "Creates, detects, alters, or neutralizes poison. Specify which interaction the spell grants. A ward against venom and a spell that extracts it both need a stated outcome."], ["Decay", "Causes, accelerates, arrests, or reverses decomposition. Preserving a corpse can arrest decomposition without animating the dead."], ["Death", "Applies when a spell deals directly with death or dying. It can sense approaching death, delay it, prevent it, or bring it about. A spell that keeps a mortally wounded creature alive until sunset qualifies even if the wound remains."], ["Undeath", "Creates, sustains, or exercises control specifically over an undead state. Use it when a corpse rises as undead or a rite controls it specifically as undead."], ["Soul", "Works directly on a mortal’s soul. A spell might anchor the soul to its body or join it with a spirit."], ["Spirit", "Works directly on spirits and residents of the Ethereal Plane. A spell that calls an Ethereal resident to speak with the caster qualifies."], ["Resurrection", "Returns a dead creature to living existence. Identify who returns and the condition of their body on return."]]}, {"name": "Mind & perception", "tags": [["Sensation", "Alters sensory experience or lets one creature share another’s sensations. Sharing the taste of a pear qualifies even when the tasters feel differently about it."], ["Glamour", "Presents false sensory evidence in a scene or changes a subject’s apparent identity for observers. A false captain visible to observers qualifies even if each observer reacts differently."], ["Phantasm", "Forms a private apparition within a particular subject’s mind. A predator drawn from one victim’s fears can have a different appearance for each victim."], ["Concealment", "Magically hides a subject or masks evidence of its presence, including through invisibility. State who or what is hidden and which senses or searches can still reveal it."], ["Emotion", "Changes what a subject feels, including bliss or despair. A magically imposed feeling still leaves the subject to choose how to respond."], ["Fear", "Imposes supernatural fear. Use when fear-specific rules apply. Describe the fear effect separately from any decision a frightened observer might make."], ["Charm", "Changes whom a subject trusts while leaving the subject able to choose its conduct. A friendly guard may still refuse to open a forbidden gate."], ["Compulsion", "Imposes conduct, obedience, or a prohibition on a subject. State the conduct the subject must perform or the act they cannot carry out."], ["Telepathy", "Lets someone deliberately send meaning directly to another mind. A willing conversation grants no access to thoughts a participant keeps private."], ["Thought Reading", "Obtains thoughts already occurring in another mind, including unspoken thoughts. Specify which thoughts can be perceived and whether the subject notices."], ["Memory", "Reads, removes, restores, or rewrites a recollection. Restoring a navigator’s memory of a reef lets her chart a passage she sailed years ago."], ["Sleep", "Magically induces or maintains sleep. Define what wakes the subject and what happens if the sleep ends early."], ["Dream", "Enters, delivers, or alters an experience during actual sleep. Delivering a vision to an already sleeping creature can qualify without inducing sleep."], ["Language", "Grants understanding or use of a language. Understanding an inscription need not grant the ability to speak its language."]]}, {"name": "Creation & change", "tags": [["Creation", "Directly produces ordinary matter or a phenomenon that runs its course independently of the spell. A created stone survives the casting; a fire started as a side effect alone does not earn Creation."], ["Shaping", "Changes a subject’s form or arrangement while preserving what it is. Bending an iron bar into a ring preserves the iron."], ["Transformation", "Changes physical properties, nature, anatomy, or size. A ship’s sail turned to glass keeps its outline but shatters in a squall."], ["Petrification", "Turns a creature to stone or reverses that specific state. Specify whether the working causes the change, reverses it, or allows both."], ["Animation", "Grants movement or agency to something ordinarily inert. A walking statue may follow a simple instruction without becoming alive or undead."], ["Amplification", "Strengthens a specified power or effect already present. Identify the existing effect that gains strength and how much the spell adds."], ["Suppression", "Temporarily prevents a power or spell from functioning, including within an antimagic area. Specify when an unexpired effect begins working again."], ["Transfer", "Moves a quality, resource, or burden from an identifiable source to a recipient. Identify what leaves the source and what the recipient gains."], ["Binding", "Fastens a subject to a host, place, object, or obligation. State what the bond prevents and what, if anything, can break it."], ["Severance", "Breaks an existing magical or spiritual attachment. Freeing a ghost tethered to a house breaks a particular attachment."], ["Preservation", "Prevents deterioration or keeps a subject in its present condition. Keeping a wound from worsening need not close it."], ["Spellwork", "Acts directly on another spell, curse, or enchantment. Reading a curse or changing its trigger acts directly on the working."], ["Spell Storage", "Stores a spell for later use beyond the ordinary Mage holding mechanic. Specify what holds the stored spell and who can discharge it."], ["Spell Duplication", "Reproduces the effect of a selected spell. State which workings can be copied and which properties the copy inherits."]]}, {"name": "Travel & passage", "tags": [["Calling", "Brings a particular existing being or object to the caster. Calling a creature does not inherently give the caster authority over it."], ["Passage", "Opens or changes a route that travelers can use. The route can exist even if no creature chooses to cross."], ["Teleportation", "Relocates specified subjects directly from one place to another. Define who travels and how the destination is chosen."], ["Plane", "Explicitly affects or crosses the distinction between planes of existence. A distant planet can still lie on the caster’s own plane."], ["Banishment", "Expels a being to its home plane or realm. Specify the destination and whether the subject can subsequently return."], ["Movement", "Grants, changes, or restricts how a subject can move under its own power. Describe the movement mode or speed affected. Flight grants aerial travel; levitation allows ascent, suspension, or descent. A spell may also increase or reduce walking speed."]]}, {"name": "Knowledge & wards", "tags": [["Detection", "Finds a subject, whether by revealing its presence or locating it. A spell might establish a presence nearby or give the direction to a chosen object."], ["Revelation", "Uncovers a fact about a subject, including its identity or the nature of its magic. Learning what awakened a curse reveals more than locating the cursed object."], ["Scrying", "Allows direct perception of a distant subject or place. Specify where the view originates and what the caster can perceive through it."], ["Exclusion", "Prevents specified creatures, objects, or influences from entering, approaching, or making contact. A threshold that admits the living but bars undead applies a selective boundary."], ["Dispelling", "Ends an existing magical effect through a dispel. Identify which ongoing effects the spell can end."], ["Reflection", "Sends an incoming effect back toward its source. Define the incoming effects that can be turned back."], ["Absorption", "Takes an incoming effect into a subject, object, or reserve. Explain what becomes of the absorbed effect and whether the reserve can fill."], ["Curse", "Places a persistent adverse working recognized by curse-specific magic. Specify how the curse attaches and what can lift it."]]}, {"name": "Rites & conditions", "tags": [["Pact", "An agreement between parties powers a working or sets enforceable terms. Consent to receive a spell is insufficient; the agreement must matter to the magic."], ["Oath", "A sworn undertaking powers or activates the working. A single speaker can swear an oath without requiring a second party."], ["Offering", "Someone deliberately surrenders something of value to empower the rite. Specify who gives the price and what surrendering it accomplishes."], ["Levy", "The caster takes the price of a working from another subject. Taking vitality from a captive to power a spell is a levy."], ["Forfeit", "The rite collects a price because a condition was broken or a debt came due. Identify the broken term and what the magic collects when it comes due."], ["Sympathy", "A likeness, correspondence, or former physical connection grants access to a subject. A likeness or a lock of hair can reach a distant subject if the rite recognizes that connection."], ["Vessel", "A host carries an entity, power, burden, or consequence as an essential part of the working. A body carrying a spirit qualifies even if the spirit may leave freely."], ["Witness", "Observation or acknowledgment makes the rite valid. An observer who happens to see the rite qualifies only if being witnessed changes the working."], ["Trespass", "Violation of a stated prohibition or boundary enables the effect. State the forbidden act that activates the spell."], ["Claim", "An entitlement such as ownership, office, or kinship gives the caster authority for the rite. A ward only the owner of a house can establish draws authority from ownership."], ["Reciprocity", "An effect experienced by one party is answered or shared by another. Name the linked parties and the event that returns or passes between them."], ["Testimony", "Obtains an answer from a witness, including a corpse that can answer through magic. State which witness supplies the answer and what it could know."]]}];
+const byName=new Map(groups.flatMap(group=>group.tags));
+const $=id=>document.getElementById(id);
+const key='last-era-spell-workbench-v1';
+const make=(type,txt,cls)=>{const node=document.createElement(type);if(txt!==undefined)node.textContent=txt;if(cls)node.className=cls;return node};
+const statistics=['Components','Casting time','Range','Target or area','Duration','Saving throw','Spell resistance'];
+const componentNames=['V','S','XP','Materials'];
+const saveTypes=['Fortitude','Reflex','Will'];
+const outcomes=['negates','partial','half','disbelief','none'];
+const textStats=['Casting time','Range','Target or area','Duration'];
+const ids=['title','level','academy','syndicate','held','release','potential','materialDetail','special',...textStats.map(n=>n.replaceAll(' ','-'))];
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+const legacy=Array.isArray(saved.legacy)?saved.legacy.filter(x=>typeof x==='string'):[];
+const selectedComponents=new Set();
+const oldComponents=saved.Components||'';
+for(const token of (Array.isArray(saved.components)?saved.components:String(oldComponents).split(/[,;+\s/]+/))){
+ const code=String(token).toUpperCase();
+ const name=code==='M'?'Materials':componentNames.find(n=>n.toUpperCase()===code);
+ if(name)selectedComponents.add(name);
+ else if(token&&oldComponents&&!legacy.includes('Components: '+oldComponents))legacy.push('Components: '+oldComponents);
+}
+const validSave=r=>r&&saveTypes.includes(r.type)&&outcomes.includes(r.outcome);
+let saves=(Array.isArray(saved.saves)?saved.saves:[]).filter(validSave);
+let seeText=saved.seeText===true;
+if(!Array.isArray(saved.saves)&&saved['Saving-throw']){
+ const original=saved['Saving-throw'].trim();
+ seeText=/see text/i.test(original);
+ const clean=original.replace(/\(?see text\)?/ig,'').trim();
+ for(const part of clean.split(/\s*(?:,|;|\bthen\b)\s*/i).filter(Boolean)){
+  const match=part.match(/^(Fortitude|Reflex|Will)\s+(negates?|partial|half|disbelief|none)$/i);
+  if(match)saves.push({type:saveTypes.find(n=>n.toLowerCase()===match[1].toLowerCase()),outcome:match[2].toLowerCase().replace(/^negate$/,'negates')});
+  else if(!/^(none|no)$/i.test(part)&&!legacy.includes('Saving throw: '+original))legacy.push('Saving throw: '+original);
+ }
+}
+const oldSR=String(saved.sr||saved['Spell-resistance']||'').trim();
+if(oldSR&&!/^(yes|no)$/i.test(oldSR))legacy.push('Spell resistance: '+oldSR);
+let selected=[...new Set((Array.isArray(saved.tags)?saved.tags:[]).map(n=>['Flight','Levitation'].includes(n)?'Movement':n).filter(n=>byName.has(n)))];
+function selectControl(options,value,label){
+ const control=make('select');
+ control.setAttribute('aria-label',label);
+ for(const option of options)control.add(new Option(option,option));
+ control.value=value;
+ return control;
+}
+function groupControl(name){
+ const field=make('fieldset');field.append(make('legend',name));$('stats').append(field);return field;
+}
+const components=groupControl('Components'),checks=make('div',undefined,'choices');
+for(const name of componentNames){
+ const label=make('label'),box=make('input');box.type='checkbox';box.checked=selectedComponents.has(name);
+ box.onchange=()=>{if(box.checked)selectedComponents.add(name);else selectedComponents.delete(name);updateMaterialField();save()};
+ label.append(box,name);checks.append(label);
+}
+components.append(checks);
+const materialLabel=make('label','Material Component');
+const materialInput=make('textarea');
+materialInput.id='materialDetail';
+materialInput.placeholder='Describe the material used to cast this spell.';
+materialLabel.className='row';
+materialLabel.append(materialInput);
+components.append(materialLabel);
+function updateMaterialField(){materialLabel.hidden=!selectedComponents.has('Materials')}
+updateMaterialField();
+// Migrate the old distance slider to the same text used by the custom range field.
+function previousDistance(row){
+ if(!row)return '';
+ const step=String(row.step||'').trim();
+ return String(row.base||'0').trim()+' m'+(step&&step!=='0'?' + '+step+' m per Potential':'');
+}
+if(Array.isArray(saved.effects)){
+ const distance=saved.effects.find(r=>r?.kind==='Range (m)');
+ if(distance){saved.Range=previousDistance(distance);saved.effects=saved.effects.filter(r=>r!==distance)}
+}
+let customRange=saved.customRange||previousDistance(saved.parkedRange);
+const presets={
+ 'Casting-time':['1 swift action','1 standard action','1 round','1 minute','1 hour'],
+ Range:['Personal','Touch','Close (7.5 m + 1.5 m per two caster levels)','Medium (30 m + 3 m per caster level)','Long (120 m + 12 m per caster level)']
+};
+for(const name of textStats){
+ const id=name.replaceAll(' ','-'),label=make('label',name),input=make('input');
+ input.id=id;
+ if(!presets[id]){label.append(input);$('stats').append(label);continue}
+ const group=make('div'),menu=make('select');
+ menu.id=id+'-menu';
+ menu.add(new Option('Choose…',''));
+ for(const item of presets[id])menu.add(new Option(item,item));
+ menu.add(new Option('Custom…','custom'));
+ const previous=typeof saved[id]==='string'?saved[id]:'';
+ let custom=previous&&!presets[id].includes(previous)?previous:(id==='Range'?customRange:'');
+ menu.value=previous&&!presets[id].includes(previous)?'custom':previous;
+ label.append(menu);input.hidden=menu.value!=='custom';
+ input.setAttribute('aria-label','Custom '+name.toLowerCase());
+ menu.onchange=()=>{
+  if(!input.hidden){custom=input.value;if(id==='Range')customRange=custom}
+  input.hidden=menu.value!=='custom';
+  input.value=input.hidden?menu.value:custom;
+  if(!input.hidden)input.focus();
+  save();
+ };
+ group.append(label,input);
+ (id==='Range'?$('rangeHeader'):$('stats')).append(group);
+}
+$('Range').placeholder='Distance in meters or range category';
+$('Duration').placeholder='Duration after release';
+const saveField=groupControl('Saving throw'),saveRows=make('div'),saveActions=make('div',undefined,'choices');
+const noneButton=make('button','No save','minor'),addButton=make('button','+ Add save','minor'),seeButton=make('button','See text','minor');
+saveActions.append(noneButton,addButton,seeButton);saveField.append(make('p','Save DC = 10 + spell level + applicable attribute modifier + other modifiers.'),saveRows,saveActions);
+const harmlessLabel=make('label','Harmless'),harmless=make('input');harmless.type='checkbox';harmless.checked=saved.harmless===true;harmless.onchange=save;harmlessLabel.append(harmless);saveActions.append(harmlessLabel);
+function renderSaves(){
+ saveRows.replaceChildren();
+ saves.forEach((row,i)=>{
+  const line=make('div',undefined,'saverow'),type=selectControl(saveTypes,row.type,'Saving throw '+(i+1)),outcome=selectControl(outcomes,row.outcome,'Outcome '+(i+1));
+  const remove=make('button','Remove','minor');remove.setAttribute('aria-label','Remove save '+(i+1));
+  type.onchange=()=>{row.type=type.value;save()};
+  outcome.onchange=()=>{row.outcome=outcome.value;save()};
+  remove.onclick=()=>{saves.splice(i,1);renderSaves();save()};
+  line.append(type,outcome,remove);saveRows.append(line);
+ });
+ noneButton.setAttribute('aria-pressed',String(!saves.length));seeButton.setAttribute('aria-pressed',String(seeText));
+}
+addButton.onclick=()=>{saves.push({type:saveTypes.find(t=>!saves.some(r=>r.type===t))||'Fortitude',outcome:'negates'});renderSaves();save()};
+noneButton.onclick=()=>{saves=[];renderSaves();save()};
+seeButton.onclick=()=>{seeText=!seeText;renderSaves();save()};
+renderSaves();
+const srLabel=make('label','Spell resistance');
+const sr=selectControl(['No','Yes'],/^yes\b/i.test(oldSR)?'Yes':'No','Spell resistance');
+sr.onchange=save;srLabel.append(sr);$('stats').append(srLabel);
+if(legacy.length){const note=make('p','Earlier draft notes\n'+legacy.join('\n'));note.id='oldNotes';$('stats').append(note)}
+for(const g of groups)$('group').add(new Option(g.name,g.name));
+for(let i=1;i<=10;i++)$('level').add(new Option(i,i));
+for(const id of ids)if(typeof saved[id]==='string')$(id).value=saved[id];
+function statValue(name){
+ if(name==='Components')return componentNames.filter(n=>selectedComponents.has(n)).join(', ');
+ if(name==='Saving throw')return (saves.map(r=>r.type+' '+r.outcome).join(', then ')||'No')+(harmless.checked?' (harmless)':'')+(seeText?' (see text)':'');
+ if(name==='Spell resistance')return sr.value;
+ return $(name.replaceAll(' ','-')).value.trim();
+}
+function save(){
+ review();
+ const draft={effects,customRange,harmless:harmless.checked,tags:selected,components:[...selectedComponents],saves,seeText,sr:sr.value,legacy,...Object.fromEntries(ids.map(id=>[id,$(id).value]))};
+ try{localStorage.setItem(key,JSON.stringify(draft))}catch{$('status').textContent='Browser storage unavailable. Export your draft to keep it.'}
+}
+
+function updateSphere(){const n=Number($('level').value);$('sphere').value=n?['First','Second','Third','Fourth'][Math.floor((n-1)/3)]:''}
+function toggle(name,origin){const found=selected.includes(name);selected=found?selected.filter(n=>n!==name):[...selected,name];renderTags();renderStack();renderPickers();$('status').textContent=name+(found?' removed.':' added.');save();const target=Array.from(document.querySelectorAll('.tag')).find(b=>b.textContent===name);if(origin==='catalog'&&target)target.focus({preventScroll:true});if(origin==='stack')($('stack').querySelector('button')||$('title')).focus({preventScroll:true})}
+function renderTags(){const list=$('tags');list.replaceChildren();let count=0;const q=$('query').value.trim().toLowerCase();for(const g of groups){if($('group').value&&$('group').value!==g.name)continue;const items=g.tags.filter(t=>t.join(' ').toLowerCase().includes(q));if(!items.length)continue;count+=items.length;const box=make('fieldset');box.append(make('legend',g.name));const wrap=make('div',undefined,$('gloss').checked?'':'chips');for(const [name,description] of items){const btn=make('button',name,'tag');btn.title=description;btn.setAttribute('aria-pressed',String(selected.includes(name)));btn.onclick=()=>toggle(name,'catalog');wrap.append(btn);if($('gloss').checked)wrap.append(make('p',description,'definition'))}box.append(wrap);list.append(box)}$('count').textContent=count+' tags';if(!count)list.append(make('p','No matching tags. Try another search or field.'))}
+function renderStack(){const stack=$('stack');stack.replaceChildren();if(!selected.length)stack.append(make('div','Select tags from the grimoire to build this spell.','empty'));for(const n of selected){const c=make('div',undefined,'card'),x=make('button','×','remove');x.setAttribute('aria-label','Remove '+n);x.onclick=()=>toggle(n,'stack');c.append(x,make('strong',n),make('p',byName.get(n)));stack.append(c)}$('soulSpiritHint').replaceChildren();if(selected.includes('Soul')&&selected.includes('Spirit'))$('soulSpiritHint').append(make('p','If the rite joins a mortal soul with a spirit, describe what each experiences during the union.','empty'))}
+for(const id of ids)$(id).addEventListener('input',()=>{updateSphere();save()});
+for(const id of ['query','group','gloss'])$(id).addEventListener('input',renderTags);
+function draftText(){const lines=['# '+($('title').value.trim()||'Untitled spell'),''];const field=(label,id)=>{if($(id).value.trim())lines.push('**'+label+'**: '+$(id).value.trim(),'')};field('Mage spell level','level');field('Sphere','sphere');field('Aithein Solus','academy');field('Magic Syndicate','syndicate');for(const n of statistics){const value=statValue(n);if(value)lines.push('**'+n+'**: '+value,'')}if(effects.some(r=>r.phase==='old'))lines.push('## Earlier draft values','',...effectLines('old'));if(legacy.length)lines.push('## Earlier draft notes','',...legacy,'');lines.push('## Spell tags','',...selected.map(n=>'- **'+n+'**: '+byName.get(n)),'');for(const [name,id] of [['Cast and held','held'],['Release','release'],['Potential','potential']]){const values=effectLines(id);if($(id).value.trim()||values.length)lines.push('## '+name,'',$(id).value.trim(),'',...values)}if($('special').value.trim())lines.push('## Special','',$('special').value.trim(),'');const material=materialInput.value.trim();if(selectedComponents.has('Materials')&&material)lines.push('###### *Material Component*','',material,'');return lines.join('\n')}
+$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([draftText()],{type:'text/markdown;charset=utf-8'}));const a=make('a');a.href=url;a.download=($('title').value.trim().replace(/[^\p{L}\p{N}_-]+/gu,'-')||'Last-Era-spell')+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='Spell draft exported.'};
+const tiers=['1–11','12–15','16–19','20'];
+const timeUnits=['rounds','seconds','minutes','hours','days','weeks','months','years'];
+let effects=(Array.isArray(saved.effects)?saved.effects:[]).filter(r=>r&&typeof r==='object').map(r=>({
+ name:r.name==='Release duration (rounds)'?'Duration after release':String(r.name??''),base:String(r.base??''),step:String(r.step??''),kind:r.kind==='Release duration (rounds)'?'Duration after release':String(r.kind??'Custom'),timeUnit:timeUnits.includes(r.timeUnit)?r.timeUnit:'rounds',phase:['held','release'].includes(r.phase)?r.phase:'old',scales:r.scales??Boolean(r.step&&r.step!=='0'),remembered:String(r.remembered||'')
+}));
+function parseValue(raw){
+ const input=raw.trim().replace(/\s/g,'').replace(/−/g,'-');
+ if(/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(input)){
+  const flat=Number(input);
+  return Number.isFinite(flat)?{dice:0,sides:0,flat}:null;
+ }
+ const match=input.match(/^([+-]?\d*)d([1-9]\d*)([+-]\d+)?$/i);
+ if(!match)return null;
+ const count=match[1];
+ return {dice:count==='-'?-1:count==='+'||count===''?1:Number(count),sides:Number(match[2]),flat:Number(match[3]||0)};
+}
+function stepValue(raw){
+ const v=parseValue(raw||'0');
+ if(!v)return null;
+ const limit=n=>Math.max(0,Math.min(15,n));
+ return v.sides?((limit(v.dice)?limit(v.dice)+'d'+v.sides:'')+(limit(v.flat)?(limit(v.dice)?'+':'')+limit(v.flat):'')||'0'):String(limit(v.flat));
+}
+for(const row of effects){
+ if(row.kind==='Modifier' && row.name==='Modifier')row.name='Roll adjustment';
+ if(row.kind==='Custom' && row.name==='Custom')row.name='Other quantity';
+ const term=parseValue(row.step);
+ if(row.kind==='Modifier'&&Number(row.base)<0&&term&&!term.sides&&term.flat<0){
+  row.kind='Roll penalty';row.base=String(Math.abs(Number(row.base)));row.step=String(-term.flat);
+ }
+ if(row.step)row.step=stepValue(row.step)||'';
+}
+function formatValue(row,value){
+ if(!value||value==='…')return value;
+ if(['Area radius (m)','Forced movement (m)','Speed change (m)'].includes(row.kind))return value+' m';
+ if(row.kind==='Duration after release'){const unit=row.timeUnit||'rounds';return value+' '+(value==='1'?unit.slice(0,-1):unit)}
+ if(row.kind==='Roll penalty')return '−'+value.replace(/^-/,'');
+ return value;
+}
+// Suggested design references, independent of the authored spell values.
+const damageBands=[
+ ['2d6','1d8','1d4'],['4d6','3d6','2d6'],['6d6','4d6','3d6'],
+ ['8d6','6d6','4d6'],['9d6','7d6','5d6'],['10d6','8d6','6d6'],
+ ['12d6','9d6','7d6'],['14d6','10d6','8d6'],['16d6','12d6','9d6']
+];
+function updateDamageHint(tip){
+ const level=Number($('level').value);
+ const table=make('table'),head=make('thead'),body=make('tbody');
+ table.append(make('caption','Suggested damage per hit'));
+ const headings=make('tr');
+ for(const label of ['Spell level','Damage alone','One other value','Several other values']){
+  const cell=make('th',label);cell.scope='col';headings.append(cell);
+ }
+ head.append(headings);table.append(head,body);
+ for(let n=1;n<=10;n++){
+  const row=make('tr'),number=make('th',String(n));number.scope='row';row.append(number);
+  if(n===level){row.className='currentLevel';row.setAttribute('aria-current','true')}
+  if(n<=9){for(const dice of damageBands[n-1])row.append(make('td',dice))}
+  else{const cell=make('td','Set individually for the exceptional effect.');cell.colSpan=3;row.append(cell)}
+  body.append(row);
+ }
+ tip.replaceChildren(table,make('p','Per hit against one target. Allow for repeated hits and multiple targets.'));
+}
+function scaled(row,p){
+ const base=parseValue(row.base),step=parseValue(row.step.trim()||'0');
+ if(!base||!step)return '';
+ const dice=new Map();
+ for(const [term,factor] of [[base,1],[step,p]]){
+  if(term.sides)dice.set(term.sides,(dice.get(term.sides)||0)+term.dice*factor);
+ }
+ const terms=[];
+ for(const [sides,count] of dice)if(count)terms.push((terms.length&&count>0?'+':'')+count+'d'+sides);
+ const flat=Number((base.flat+step.flat*p).toFixed(8));
+ if(flat||!terms.length)terms.push((terms.length&&flat>0?'+':'')+flat);
+ return terms.join('');
+}
+function showProgression(){
+
+ const area=$('progression');area.replaceChildren();if(!effects.length)return;
+ const table=make('table'),header=make('tr');
+ for(const caption of ['Effect',...tiers.map((levels,p)=>(p?'Potential '+p:'Base')+' · Lv '+levels)])header.append(make('th',caption));
+ table.append(header);
+ for(const row of effects){
+  const line=make('tr');line.append(make('th',(row.phase==='held'?'Held · ':row.phase==='release'?'Release · ':'')+(row.name||'Effect')));
+  for(let p=0;p<=3;p++)line.append(make('td',formatValue(row,scaled(row,p))||'…'));
+  table.append(line);
+ }
+ area.append(table);
+ const n=Number($('level').value);
+ if(n){const first=2*n-1,rank=first>=16?2:first>=12?1:0;
+ area.append(make('p','At first access (Mage '+first+'): '+effects.map(r=>(r.name||'Effect')+' '+(formatValue(r,scaled(r,rank))||'…')).join(' · ')))}
+
+ if(effects.some(row=>!scaled(row,0)))area.append(make('p','For a numeric preview, enter a base such as 3, −2, 1.5, or 2d8+1. Leave the increment empty for a fixed value.'));
+}
+const instruments={
+ Damage:{base:'1d6',step:'',unit:'dice',max:20},
+ 'Area radius (m)':{base:'6',step:'',unit:'m',max:60},
+ 'Duration after release':{base:'1',step:'',unit:'rounds',max:20},
+ Targets:{base:'1',step:'',unit:'targets',max:12},
+ 'Roll bonus':{base:'1',step:'',unit:'points',max:20},
+ 'Roll penalty':{base:'1',step:'',unit:'points',max:20},
+ 'Hit pool':{base:'10',step:'',unit:'hits',max:30},
+ Resistance:{base:'10',step:'',unit:'points',max:50},
+ 'Forced movement (m)':{base:'3',step:'',unit:'m',max:60},
+ 'Speed change (m)':{base:'1.5',step:'',unit:'m',max:30},
+ 'Other quantity':{base:'1',step:'',unit:'value',max:30}
+};
+function redrawResults(){showProgression();save()}
+function addInstrument(kind,phase){
+ const preset=instruments[kind];
+ effects.push({name:kind==='Other quantity'?'':kind,base:preset.base,step:preset.step,kind,phase,scales:false,remembered:''});
+ drawEffectRows();save();
+}
+function durationMagnitude(row,key,caption){
+ const term=parseValue(row[key]||'0');
+ const band=make('div',undefined,'sliderBand');
+ const mode=selectControl(['Fixed','Dice'],term?.sides?'Dice':'Fixed',caption+' method');
+ const sides=selectControl([...new Set([4,6,8,10,12,20,term?.sides||6])].map(String),String(term?.sides||6),'Die size');
+ const quantity=make('input'),slider=make('input'),bonus=make('input');
+ quantity.type=bonus.type='number';slider.type='range';
+ quantity.min=slider.min='0';bonus.step='1';
+ quantity.value=String(term?.sides?term.dice:term?.flat??0);
+ bonus.value=String(term?.sides?term.flat:0);
+ if(key==='step'){quantity.max=bonus.max='15';bonus.min='0'}
+ const heading=make('label',caption),reading=make('output');
+ const controls=make('div',undefined,'durationControls');
+ function labeled(title,input){
+  const label=make('label',title);label.append(input);controls.append(label);return label;
+ }
+ labeled('Method',mode);
+ const amountLabel=labeled('Amount',quantity),dieLabel=labeled('Die size',sides),bonusLabel=labeled('Flat bonus',bonus);
+ function refresh(){
+  const rolled=mode.value==='Dice';
+  dieLabel.hidden=bonusLabel.hidden=!rolled;
+  quantity.step=rolled?'1':'any';
+  quantity.setAttribute('aria-label',caption+(rolled?' dice count':' amount'));
+  amountLabel.firstChild.textContent=rolled?'Dice count':'Amount';
+  const n=Number(quantity.value);
+  slider.step=rolled||Number.isInteger(n)?'1':'any';
+  slider.max=key==='step'?'15':String(Math.max(60,n));
+  slider.value=quantity.value;
+  reading.textContent=formatValue(row,row[key]||'0');
+ }
+ function commit(){
+  if(!quantity.value||!quantity.validity.valid||!bonusLabel.hidden&&!bonus.validity.valid)return;
+  const n=Number(quantity.value),flat=Number(bonus.value)||0;
+  let value=String(n);
+  if(mode.value==='Dice'){
+   value=n?n+'d'+sides.value:'';
+   if(flat)value+=(value&&flat>0?'+':'')+flat;
+  }
+  row[key]=value||'0';if(key==='step'&&row[key]==='0')row[key]='';
+  refresh();redrawResults();
+ }
+ mode.onchange=()=>{if(mode.value==='Dice')quantity.value=String(Math.round(Number(quantity.value)));refresh();commit()};
+ quantity.oninput=bonus.oninput=sides.onchange=commit;
+ slider.oninput=()=>{quantity.value=slider.value;commit()};
+ heading.append(reading,slider);band.append(heading,controls);refresh();return band;
+}
+
+function drawEffectRows(){
+ for(const phase of ['held','release','old'])$(phase+'Rows').replaceChildren();
+ $('oldSection').hidden=!effects.some(r=>r.phase==='old');
+ effects.forEach((row,index)=>{
+  const panel=$(row.phase+'Rows');
+  const preset=instruments[row.kind]||instruments['Other quantity'];
+  const box=make('section',undefined,'effect'),head=make('div',undefined,'heading');
+  const name=make('input');name.placeholder='Name this effect';name.value=row.name;
+  name.setAttribute('aria-label','Effect name '+(index+1));
+  name.oninput=()=>{row.name=name.value;redrawResults()};
+  const remove=make('button','Remove','minor');
+  remove.setAttribute('aria-label','Remove effect '+(index+1));
+  remove.onclick=()=>{effects.splice(index,1);drawEffectRows();save()};
+  {
+   const phase=selectControl(row.phase==='old'?['Choose phase','Cast and held','Release']:['Cast and held','Release'],{old:'Choose phase',held:'Cast and held',release:'Release'}[row.phase],'Value phase');
+   phase.onchange=()=>{if(phase.value==='Choose phase')return;row.phase=phase.value==='Release'?'release':'held';drawEffectRows();save()};
+   head.append(name,phase,remove);
+  }
+  box.append(head);
+  if(row.kind==='Duration after release'){
+   const label=make('label','Time unit'),unit=selectControl(timeUnits,row.timeUnit||'rounds','Time unit');
+   unit.onchange=()=>{row.timeUnit=unit.value;drawEffectRows();save()};
+   label.append(unit);box.append(label);
+  }
+  if(row.kind==='Roll bonus'||row.kind==='Roll penalty')box.append(make('p','Name the roll affected, such as a Will save or Stealth check. Each point of Potential increases the size of the '+(row.kind==='Roll penalty'?'penalty.':'bonus.')));
+  if(['Custom','Other quantity'].includes(row.kind))box.append(make('p','Name another quantity the spell tracks, such as charges or questions answered.'));
+  for(const [key,caption] of [['base','Magnitude'],['step','Per Potential']]){
+   if(key==='step'){
+    const label=make('label','Scales with Potential'),check=make('input');check.type='checkbox';check.checked=row.scales;
+    label.className='scaleSwitch';label.prepend(check);box.append(label);
+    check.onchange=()=>{row.scales=check.checked;if(row.scales)row.step=row.remembered||'';else{row.remembered=row.step;row.step=''}drawEffectRows();save()};
+    if(!row.scales)continue;
+   }
+   if(row.kind==='Duration after release'){box.append(durationMagnitude(row,key,caption));continue}
+   const source=row[key]||'0';
+   const parsed=parseValue(source);
+   const other=parseValue(row.base);
+   const sides=parsed?.sides||(key==='step'&&!parsed?.flat?other?.sides:0)||0;
+   const band=make('div',undefined,'sliderBand'),label=make('label',caption);
+   const slider=make('input');slider.type='range';
+   const value=make('output');value.textContent=formatValue(row,source);
+   const modes=make('select');
+   const choices=[...new Set([0,4,6,8,10,12,20,sides])];
+   for(const d of choices)modes.add(new Option(d?'d'+d:(preset.unit==='dice'?'flat':preset.unit),String(d)));
+   modes.value=String(sides);
+   modes.setAttribute('aria-label',caption+' unit or die');
+   let amount=parsed?.sides?parsed.dice:parsed?.flat||0;
+   if(key==='step'&&!row.step)amount=0;
+   function setBounds(){
+    const dice=Number(modes.value)>0;
+    const metric=!dice&&preset.unit==='m';
+    const increment=metric?1.5:1;
+    const fractional=Math.abs(amount/increment-Math.round(amount/increment))>1e-7;
+    slider.step=fractional?'any':String(increment);
+    const signed=key==='base' && (row.kind==='Modifier'||amount<0);
+    slider.min=String(signed?Math.min(-preset.max,amount):0);
+    slider.max=key==='step'?'15':String(Math.max(preset.max,amount));slider.value=String(amount);
+   }
+   const write=()=>{
+    const d=Number(modes.value),flat=Number(offset.value)||0;
+    let expression=d&&amount?amount+'d'+d:'';
+    if(d){if(flat)expression+=(expression&&flat>0?'+':'')+flat}
+    else expression=String(amount);
+    row[key]=key==='step'&&(!expression||expression==='0')?'':expression||'0';
+    value.textContent=formatValue(row,row[key]||'0');exact.value=row[key];redrawResults();
+   };
+   const offset=make('input');offset.type='number';offset.step='1';offset.value=String(parsed?.sides?parsed.flat:0);
+   const offsetLabel=make('label','Flat bonus');offsetLabel.append(offset);
+   offsetLabel.hidden=!sides;
+   if(key==='step'){offset.min='0';offset.max='15'}
+   offset.oninput=()=>{if(key==='step')offset.value=String(Math.min(15,Math.max(0,Number(offset.value)||0)));write()};
+   const exact=make('input');exact.value=row[key];exact.placeholder='Fixed or dice value';
+   exact.setAttribute('aria-label','Exact '+caption.toLowerCase());
+   exact.onchange=()=>{const raw=exact.value.trim();
+    if(key==='step'&&raw&&stepValue(raw)===null){exact.setCustomValidity('Enter a number or dice expression.');exact.reportValidity();return}
+    exact.setCustomValidity('');row[key]=key==='step'&&raw?stepValue(raw):raw;drawEffectRows();save()};
+   modes.onchange=()=>{amount=Number(slider.value);if(Number(modes.value))amount=Math.round(amount);offsetLabel.hidden=!Number(modes.value);setBounds();write()};
+   setBounds();
+   slider.oninput=()=>{amount=Number(slider.value);write()};
+   const advanced=make('details');advanced.append(make('summary','Exact value'),exact);
+   const controls=make('div',undefined,'sliderTools');controls.append(modes,offsetLabel,advanced);
+   label.append(value,slider);band.append(label,controls);box.append(band);
+  }
+  panel.append(box);
+ });showProgression();
+}
+const effectGuides={
+ 'Hit pool':{caption:'How many hits can spend the shared pool?',rows:[['Shared strikes','10 hits','+3 hits']],note:'Specify who can trigger a hit and when unused hits expire.'},
+ Resistance:{caption:'How much damage is resisted?',rows:[['Electrical protection','10 points','+10 points']],note:'Name the damage type and the phase that grants resistance.'},
+ 'Forced movement (m)':{caption:'How far does the target move?',rows:[['Pull toward a surface','3 m','+1.5 m']],note:'Give the direction, the stopping point, and the result of a successful save.'},
+ 'Speed change (m)':{caption:'How does movement speed change?',rows:[['Bonus to walking speed','3 m','+1.5 m']],note:'Name the movement mode and whether speed increases or decreases. Describe halving or doubling in the phase text.'},
+ 'Area radius (m)':{
+  caption:'Area radius: measure from the center',
+  headings:['Shape','Radius','Application'],
+  rows:[['Close field','3 m','Nearby creatures'],['Burst','6 m','Around a chosen point'],['Expanding aura','9 m / 18 m','Held / released'],['Ground disturbance','24 m','Terrain around the center']],
+  note:'Doubling the radius covers about four times the ground. Choose the affected space and how often its effect can trigger.'
+ },
+ 'Duration after release':{
+  caption:'How long does the released effect last?',
+  rows:[['Brief hindrance','1 round','Fixed'],['Lingering mist','1d4 minutes','+1 minute'],['Protective seal','8 hours','+1 hour'],['Preserved supplies','7 days','+1 day']],
+  note:'Choose the unit first. A fixed amount or a dice roll sets how many units elapse. For timing tied to a particular turn, give the endpoint in the release text.'
+ },
+ Targets:{
+  caption:'How many subjects can one casting affect?',
+  rows:[['Linked allies','2 targets','+1 target'],['One marked foe','1 target','0 targets']],
+  note:'At P2, the link can reach four allies. Specify who qualifies. Use Hit pool for a shared number of qualifying hits.'
+ },
+ 'Roll bonus':{
+  caption:'Which roll gets the bonus?',
+  rows:[['Stealth checks','+2','+1'],['Will saves','+1','0']],
+  note:'At P2, the Stealth bonus is +4. Name the roll and state whether the bonus applies once or throughout the effect.'
+ },
+ 'Roll penalty':{
+  caption:'Which roll takes the penalty?',
+  rows:[['Will saves','−2','1 point deeper'],['Agility checks','−1','0']],
+  note:'Enter 2 for a −2 penalty. A growth of 1 makes it −3 at P1. Specify which creatures suffer it and when it ends.'
+ },
+ 'Other quantity':{
+  caption:'Which spell-specific number needs a slider?',
+  rows:[['Stored charges','3 charges','+1 charge'],['Questions answered','2 questions','+1 question']],
+  note:'Rename the slider for the quantity you chose and include its unit.'
+ }
+};
+const guideHeadings={
+ 'Hit pool':['Pool','Available hits','Per Potential'],
+ Resistance:['Protection','Damage resisted','Per Potential'],
+ 'Forced movement (m)':['Movement','Distance','Per Potential'],
+ 'Speed change (m)':['Movement','Speed adjustment','Per Potential'],
+ 'Duration after release':['Effect','Duration','Per Potential'],
+ Targets:['Subjects','Target count','Per Potential'],
+ 'Roll bonus':['Roll','Bonus','Per Potential'],
+ 'Roll penalty':['Roll','Penalty','Per Potential'],
+ 'Other quantity':['Quantity','Amount','Per Potential']
+};
+function buildEffectGuide(tip,guide,kind){
+ const table=make('table'),head=make('thead'),body=make('tbody'),titles=make('tr');
+ for(const name of guide.headings||guideHeadings[kind]||['Example','Starting value','Per Potential']){
+  const cell=make('th',name);cell.scope='col';titles.append(cell);
+ }
+ head.append(titles);
+ for(const [name,base,step] of guide.rows){
+  const row=make('tr'),label=make('th',name);label.scope='row';
+  row.append(label,make('td',base),make('td',step));body.append(row);
+ }
+ table.append(make('caption',guide.caption),head,body);tip.append(table,make('p',guide.note));
+}
+const affinities={
+ Electricity:['Damage','Resistance','Hit pool'],Gravity:['Forced movement (m)','Area radius (m)','Speed change (m)'],
+ Movement:['Speed change (m)','Forced movement (m)'],Fire:['Damage','Resistance'],Heat:['Damage','Resistance'],
+ Fear:['Roll penalty','Targets'],Telepathy:['Targets'],Healing:['Other quantity','Targets'],
+ Wind:['Forced movement (m)','Area radius (m)'],Poison:['Damage','Resistance'],Ice:['Damage','Area radius (m)']
+};
+function guidePair(kind,phase,index){
+ const wrap=make('div',undefined,'tipWrap'),button=make('button','+ '+kind,'minor');
+ const help=make('button','?','minor helpBtn'),tip=make('div',undefined,'rollTip');
+ tip.id=phase+'Tip'+index;tip.setAttribute('role','tooltip');
+ button.setAttribute('aria-describedby',tip.id);help.setAttribute('aria-label','Help for '+kind);help.setAttribute('aria-expanded','false');
+ help.setAttribute('aria-controls',tip.id);
+ if(kind==='Damage')updateDamageHint(tip);else buildEffectGuide(tip,effectGuides[kind],kind);
+ function position(){
+  wrap.classList.remove('dismissed');
+  const rect=wrap.getBoundingClientRect(),width=tip.getBoundingClientRect().width;
+  tip.style.left=Math.min(0,window.innerWidth-12-rect.left-width)+'px';
+  const below=rect.top<tip.offsetHeight+8;
+  tip.style.bottom=below?'auto':'100%';tip.style.top=below?'100%':'auto';
+ }
+ function close(){wrap.classList.remove('pinned');wrap.classList.add('dismissed');help.setAttribute('aria-expanded','false')}
+ wrap.addEventListener('pointerenter',position);wrap.addEventListener('focusin',position);
+ wrap.addEventListener('focusout',e=>{if(!wrap.contains(e.relatedTarget))close()});
+ wrap.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ help.onclick=()=>{if(wrap.classList.contains('pinned'))close();else{wrap.classList.add('pinned');position();help.setAttribute('aria-expanded','true')}};
+ button.onclick=()=>{close();addInstrument(kind,phase)};
+ wrap.append(button,help,tip);return wrap;
+}
+function renderPickers(){
+ for(const phase of ['held','release']){
+  const host=$(phase+'Picker'),prior=host.querySelector('details');
+  const menu=make('details',undefined,'picker');menu.open=prior?.open||false;
+  menu.append(make('summary','Add a value'));
+  const available=Object.keys(instruments).filter(k=>(phase==='release'||k!=='Duration after release'));
+  const suggested=[...new Set(selected.flatMap(n=>affinities[n]||[]))].filter(k=>available.includes(k));
+  const choices=make('div',undefined,'choices');
+  for(const k of suggested)choices.append(guidePair(k,phase,available.indexOf(k)));
+  if(suggested.length)menu.append(make('p','Suggested by your tags'),choices);
+  const rest=make('div',undefined,'choices');
+  for(const k of available.filter(k=>!suggested.includes(k)))rest.append(guidePair(k,phase,available.indexOf(k)));
+  if(suggested.length){const all=make('details');all.append(make('summary','All values'),rest);menu.append(all)}else menu.append(rest);
+  host.replaceChildren(menu);
+ }
+}
+function effectLines(phase){
+ const rows=effects.filter(row=>row.phase===phase);
+ if(!rows.length)return [];
+ return [...rows.map(row=>{
+  const base=formatValue(row,row.base.trim())||'Unspecified',step=formatValue(row,row.step.trim());
+  return '- '+(row.name.trim()||'Effect')+': '+base+(step?'; change per Potential: '+step:' (fixed)')+'.';
+ }),''];
+}
+function review(){$('preview').textContent=draftText()}
+$('level').addEventListener('change',()=>{renderPickers();showProgression()});
+renderPickers();updateSphere();renderTags();renderStack();drawEffectRows();review();
+</script></body></html>
